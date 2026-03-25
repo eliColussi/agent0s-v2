@@ -101,6 +101,39 @@ export default function Nav() {
         {/* Right side */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
           <a
+            href="https://tally.so/r/NpLVGl"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono hidden sm:inline-flex"
+            style={{
+              padding: '6px 14px',
+              borderRadius: 8,
+              fontSize: 12,
+              fontWeight: 500,
+              letterSpacing: '0.04em',
+              textDecoration: 'none',
+              color: 'var(--text-muted)',
+              border: '1px solid var(--border-glass)',
+              background: 'var(--surface-glass)',
+              transition: 'color 0.15s ease, border-color 0.15s ease',
+              whiteSpace: 'nowrap',
+              cursor: 'pointer',
+              alignItems: 'center',
+              gap: 6,
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.color = 'var(--text-primary)'
+              e.currentTarget.style.borderColor = 'var(--accent)'
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.color = 'var(--text-muted)'
+              e.currentTarget.style.borderColor = 'var(--border-glass)'
+            }}
+          >
+            Feedback
+          </a>
+
+          <a
             href="https://www.skool.com/ai-staffroom/about"
             target="_blank"
             rel="noopener noreferrer"
@@ -234,6 +267,26 @@ export default function Nav() {
             )
           })}
           <a
+            href="https://tally.so/r/NpLVGl"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono"
+            onClick={() => setMobileOpen(false)}
+            style={{
+              padding: '9px 12px',
+              borderRadius: 8,
+              fontSize: 13,
+              fontWeight: 500,
+              textDecoration: 'none',
+              textAlign: 'center',
+              color: 'var(--text-muted)',
+              border: '1px solid var(--border-glass)',
+              marginTop: 8,
+            }}
+          >
+            Feedback
+          </a>
+          <a
             href="https://www.skool.com/ai-staffroom/about"
             target="_blank"
             rel="noopener noreferrer"
@@ -248,7 +301,7 @@ export default function Nav() {
               textAlign: 'center',
               color: '#06080f',
               background: 'var(--accent)',
-              marginTop: 8,
+              marginTop: 4,
               boxShadow: '0 0 16px rgba(232, 184, 75, 0.3)',
             }}
           >

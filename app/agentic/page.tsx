@@ -67,7 +67,7 @@ export default async function AgenticPage({ searchParams }: PageProps) {
         </div>
         <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--text-muted)', maxWidth: 640 }}>
           Skills, commands, hooks, and plugins for AI coding agents.
-          Currently tracking <span style={{ color: 'var(--accent)' }}>Claude Code</span>, <span style={{ color: 'var(--accent)' }}>Codex CLI</span>, and <span style={{ color: 'var(--accent)' }}>OpenCLAW</span>.
+          Primarily focused on <span style={{ color: 'var(--accent)' }}>Claude Code</span>, with coverage of <span style={{ color: 'var(--accent)' }}>Codex CLI</span> and the broader AI ecosystem.
         </p>
       </div>
 

@@ -134,10 +134,9 @@ export default async function HomePage() {
           Discover & master the latest AI coding tools
         </h1>
         <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--text-muted)', maxWidth: 600 }}>
-          Daily curated skills, hooks, techniques, and workflows for{' '}
-          <span style={{ color: 'var(--accent)' }}>Claude Code</span>,{' '}
-          <span style={{ color: 'var(--accent)' }}>Codex CLI</span>, and{' '}
-          <span style={{ color: 'var(--accent)' }}>OpenCLAW</span>.
+          Daily curated skills, hooks, techniques, and workflows — primarily for{' '}
+          <span style={{ color: 'var(--accent)' }}>Claude Code</span>, plus{' '}
+          <span style={{ color: 'var(--accent)' }}>Codex CLI</span> and the broader AI ecosystem.
         </p>
       </div>
 

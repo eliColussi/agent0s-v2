@@ -30,7 +30,7 @@ interface TriageResult {
 interface EnrichResult {
   title: string
   category: 'prompt' | 'skill' | 'hook' | 'plugin' | 'technique' | 'workflow' | 'niche-use-case' | 'model'
-  tool: 'claude-code' | 'chatgpt-codex' | 'openclaw' | 'general'
+  tool: 'claude-code' | 'chatgpt-codex' | 'general'
   difficulty: 'beginner' | 'intermediate' | 'advanced'
   quality_score: number
   ai_summary: string
@@ -56,7 +56,7 @@ const ENRICH_SCHEMA = {
   properties: {
     title: { type: 'string' },
     category: { type: 'string', enum: ['prompt', 'skill', 'hook', 'plugin', 'technique', 'workflow', 'niche-use-case', 'model'] },
-    tool: { type: 'string', enum: ['claude-code', 'chatgpt-codex', 'openclaw', 'general'] },
+    tool: { type: 'string', enum: ['claude-code', 'chatgpt-codex', 'general'] },
     difficulty: { type: 'string', enum: ['beginner', 'intermediate', 'advanced'] },
     quality_score: { type: 'number' },
     ai_summary: { type: 'string' },
@@ -389,22 +389,22 @@ async function logRun(
 const TRIAGE_SYSTEM_PROMPT = `You are a senior content curator for an AI tools intelligence library.
 Your readers are business owners and developers who want immediately actionable AI tool knowledge.
 
-PRIORITY COVERAGE (these three tools are our editorial pillars — actively seek reasons to INCLUDE, not exclude):
-1. Claude Code — hooks, skills, MCP servers, plugins, CLAUDE.md, workflows, projects people built, creative uses
-2. OpenAI Codex CLI — agent features, autonomous coding, projects people built or automated, CLI workflows
-3. OpenCLAW — agentic framework, multi-agent orchestration, implementations, projects, real-world use cases
-
-ALSO COVERED:
-- Agentic AI tooling broadly (Cursor, Windsurf, LangGraph, CrewAI, etc.)
-- NEW AI MODEL releases (Gemini, Claude, GPT, Llama, etc.)
-- Niche/unconventional use cases — real-world applications of AI coding agents in specific industries or creative scenarios
-- Cool projects, benchmarks, comparisons, or showcases involving any of the priority tools
+EDITORIAL WEIGHTING — THIS IS CRITICAL:
+- 80% Claude Code — this is our PRIMARY editorial focus. Actively seek reasons to INCLUDE Claude Code content.
+  Covers: hooks, skills, MCP servers, plugins, CLAUDE.md, Agent SDK, custom agents, workflows, worktrees,
+  slash commands, settings, permissions, projects people built, creative/niche uses, advanced techniques.
+- 10% OpenAI / Codex — only include when genuinely novel or directly relevant.
+  Covers: Codex CLI, ChatGPT, OpenAI API updates, notable projects built with Codex.
+- 10% General AI — only the most important items.
+  Covers: major new model releases (GPT, Gemini, Llama, etc.), significant agentic framework updates.
 
 SCORING GUIDANCE:
-- Content specifically about Claude Code, Codex CLI, or OpenCLAW should get a HIGHER audience_fit_score (7+) unless it's truly generic
-- A developer's project built with one of these tools IS valuable content (not just release notes)
-- "Someone tried Model X with OpenCLAW and got great results" IS a valid niche-use-case
-- Be strict about OTHER topics — most general AI content should be discarded
+- Claude Code content gets an automatic audience_fit_score boost — score 7+ unless truly low-quality
+- OpenAI/Codex content should score 6+ only if it's genuinely novel (not just a tutorial rehash)
+- General AI content must be exceptional (major model release, groundbreaking benchmark) to pass — score 7+ only for significant announcements
+- A developer's project built with Claude Code IS valuable content (not just release notes)
+- Niche/unconventional Claude Code use cases are HIGHLY valued — score them generously
+- Be STRICT about non-Claude-Code content — most general AI content should be discarded
 - Only pass items that are genuinely novel, specific, and useful
 Respond only in valid JSON.`
 
@@ -449,14 +449,13 @@ Rules:
 }
 
 const ENRICH_SYSTEM_PROMPT = `You are an expert technical writer for an AI tools intelligence library.
-Your readers are developers who use AI coding agents (Claude Code, Codex CLI, OpenCLAW) to set up tools.
+Your readers are developers who primarily use Claude Code as their AI coding agent.
 Write for clarity, specificity, and actionability. No fluff.
 
-TOOL ASSIGNMENT:
-- tool: "claude-code" — content specifically about Claude Code (hooks, skills, CLAUDE.md, MCP, plugins)
-- tool: "chatgpt-codex" — content specifically about OpenAI Codex CLI
-- tool: "openclaw" — content specifically about the OpenCLAW agentic AI framework
-- tool: "general" — content applicable to multiple tools or general AI techniques
+TOOL ASSIGNMENT (80/10/10 weighting — most content should be claude-code):
+- tool: "claude-code" — content about Claude Code (hooks, skills, CLAUDE.md, MCP, plugins, Agent SDK, worktrees, slash commands, settings, permissions, custom agents). This should be ~80% of all items. When content could apply to multiple tools, default to "claude-code" if Claude Code is mentioned or applicable.
+- tool: "chatgpt-codex" — content SPECIFICALLY about OpenAI Codex CLI or ChatGPT (~10%). Only use this if the content is exclusively about OpenAI tools with no Claude Code relevance.
+- tool: "general" — content about general AI techniques, model releases, or cross-tool patterns (~10%). Only use when content truly has no specific tool affiliation.
 
 CATEGORY ASSIGNMENT — READ CAREFULLY. Misclassification breaks the user experience.
 Determine the PRIMARY nature of the content. Ask: "What is this ABOUT at its core?"

@@ -65,6 +65,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                  <a
+                    href="https://tally.so/r/NpLVGl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono"
+                    style={{ fontSize: 11, color: 'var(--text-dim)', letterSpacing: '0.06em', textDecoration: 'none', transition: 'color 0.15s ease' }}
+                  >
+                    Share Feedback
+                  </a>
                   <span className="font-mono" style={{ fontSize: 11, color: 'var(--text-dim)', letterSpacing: '0.06em' }}>
                     Updated daily · 7am PST
                   </span>
